@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 export default function Home() {
-  const [formData, setFormData] = useState();
+  const [formData, setFormData] = useState([]);
 
   const getAll = async () => {
     try {
@@ -23,7 +23,7 @@ export default function Home() {
     getAll();
   }, []);
 
-  const row = formData?.map((val) => val) as any;
+  const row = formData?.map((val:any) => val);
   const column: GridColDef[] = [
     {
       field: "todo",
@@ -58,7 +58,7 @@ export default function Home() {
             }
           }
         }}
-        pageSizeOptions={[5,10,25,50,0]}
+        pageSizeOptions={[5,10,25,50]}
         // hideFooter
       />
     </div>
